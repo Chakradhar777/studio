@@ -1,6 +1,6 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState, useFormStatus } from 'react-dom';
 import { useEffect, useRef } from 'react';
 import { createAnnouncement } from '@/lib/actions';
 import { Button } from '@/components/ui/button';
@@ -21,7 +21,7 @@ function SubmitButton() {
 }
 
 export function CreateAnnouncementForm() {
-  const [state, dispatch] = useFormState(createAnnouncement, undefined);
+  const [state, dispatch] = useActionState(createAnnouncement, undefined);
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);

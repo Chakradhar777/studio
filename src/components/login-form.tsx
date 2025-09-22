@@ -1,6 +1,7 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { login } from "@/lib/actions";
@@ -26,7 +27,7 @@ function SubmitButton() {
 export function LoginForm({ userType }: LoginFormProps) {
   const router = useRouter();
   const { toast } = useToast();
-  const [state, dispatch] = useFormState(login, undefined);
+  const [state, dispatch] = useActionState(login, undefined);
 
   useEffect(() => {
     if (state?.errors?.server) {

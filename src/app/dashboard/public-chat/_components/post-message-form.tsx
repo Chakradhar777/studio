@@ -1,6 +1,6 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState, useFormStatus } from 'react-dom';
 import { useEffect, useRef } from 'react';
 import { postPublicMessage } from '@/lib/actions';
 import { Button } from '@/components/ui/button';
@@ -19,7 +19,7 @@ function SubmitButton() {
 }
 
 export function PostMessageForm() {
-  const [state, dispatch] = useFormState(postPublicMessage, undefined);
+  const [state, dispatch] = useActionState(postPublicMessage, undefined);
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
 

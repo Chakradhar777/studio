@@ -1,6 +1,6 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState, useFormStatus } from 'react-dom';
 import { useEffect, useRef } from 'react';
 import { updateUserProfile } from '@/lib/actions';
 import { Button } from '@/components/ui/button';
@@ -20,7 +20,7 @@ function SubmitButton() {
 }
 
 export function EditProfileForm({ user }: { user: User }) {
-  const [state, dispatch] = useFormState(updateUserProfile, undefined);
+  const [state, dispatch] = useActionState(updateUserProfile, undefined);
   const { toast } = useToast();
   const closeRef = useRef<HTMLButtonElement>(null);
 
