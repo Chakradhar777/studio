@@ -52,7 +52,7 @@ export default function WelcomePage() {
         </TabsContent>
       </Tabs>
       <footer className="mt-8 text-sm text-muted-foreground">
-        © {new Date().getFullYear()} Alluminae Connect. All rights reserved.
+        © 2024 Alluminae Connect. All rights reserved.
       </footer>
     </main>
   );
