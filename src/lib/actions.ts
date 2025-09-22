@@ -10,14 +10,14 @@ import { getSession } from './auth';
 import type { UserRole, Student, Administrator } from './definitions';
 
 const loginSchema = z.object({
-  emailOrId: z.string().min(1, { message: 'This field is required.' }),
+  id: z.string().min(1, { message: 'This field is required.' }),
   password: z.string().min(1, { message: 'Password is required.' }),
   userType: z.enum(['Alumni', 'Administrator', 'Student']),
 });
 
 type LoginState = {
   errors?: {
-    emailOrId?: string[];
+    id?: string[];
     password?: string[];
     server?: string[];
   };
@@ -26,7 +26,7 @@ type LoginState = {
 
 export async function login(prevState: LoginState, formData: FormData): Promise<LoginState> {
   const validatedFields = loginSchema.safeParse({
-    emailOrId: formData.get('emailOrId'),
+    id: formData.get('id'),
     password: formData.get('password'),
     userType: formData.get('userType'),
   });
@@ -38,24 +38,12 @@ export async function login(prevState: LoginState, formData: FormData): Promise<
     };
   }
 
-  const { emailOrId, password, userType } = validatedFields.data;
+  const { id, password, userType } = validatedFields.data;
 
-  const user = users.find(u => {
-    if (u.role !== userType) return false;
-    
-    const submittedIdentifier = emailOrId.toLowerCase();
-
-    if (u.role === 'Alumni') {
-        return u.email.toLowerCase() === submittedIdentifier;
-    }
-    
-    if (u.role === 'Student' || u.role === 'Administrator') {
-        const studentOrAdmin = u as Student | Administrator;
-        return studentOrAdmin.email.toLowerCase() === submittedIdentifier || studentOrAdmin.rollNo.toLowerCase() === submittedIdentifier;
-    }
-
-    return false;
-  });
+  const user = users.find(u => 
+    u.role === userType && 
+    u.numericId.toLowerCase() === id.toLowerCase()
+  );
 
   if (!user || user.password !== password) {
     return {
@@ -66,7 +54,6 @@ export async function login(prevState: LoginState, formData: FormData): Promise<
 
   cookies().set('session', user.id, { httpOnly: true, path: '/' });
 
-  // No redirect in action, middleware will handle it
   return { message: 'Login successful' };
 }
 
@@ -159,8 +146,6 @@ export async function updateUserProfile(prevState: any, formData: FormData) {
     } else if (updatedUser.role === 'Student') {
         updatedUser.department = formData.get('department') as string || updatedUser.department;
     }
-    
-    updatedUser.email = formData.get('email') as string || updatedUser.email;
     
     users[userIndex] = updatedUser;
 

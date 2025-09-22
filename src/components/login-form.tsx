@@ -42,18 +42,18 @@ export function LoginForm({ userType }: LoginFormProps) {
     }
   }, [state, toast, router]);
   
-  const idLabel = userType === 'Alumni' ? 'Email' : 'Email or ID';
+  const idLabel = 'ID';
   
   const getPlaceholder = () => {
     switch (userType) {
       case 'Alumni':
-        return 'eg: pooja.sethi@example.com';
+        return 'eg: 7101';
       case 'Student':
-        return 'eg: ruttala@university.edu or 24CE2609';
+        return 'eg: 24CE2609';
       case 'Administrator':
-        return 'eg: srinivasrao@university.edu or 120017';
+        return 'eg: 120017';
       default:
-        return 'your.email@example.com or ID';
+        return 'Enter your ID';
     }
   }
 
@@ -61,21 +61,21 @@ export function LoginForm({ userType }: LoginFormProps) {
     <form action={dispatch} className="space-y-4">
        <Input type="hidden" name="userType" value={userType} />
       <div className="space-y-2">
-        <Label htmlFor="emailOrId">{idLabel}</Label>
+        <Label htmlFor="id">{idLabel}</Label>
         <Input
-          id="emailOrId"
-          name="emailOrId"
+          id="id"
+          name="id"
           type="text"
           placeholder={getPlaceholder()}
           required
         />
-        {state?.errors?.emailOrId && (
-          <p className="text-sm font-medium text-destructive">{state.errors.emailOrId[0]}</p>
+        {state?.errors?.id && (
+          <p className="text-sm font-medium text-destructive">{state.errors.id[0]}</p>
         )}
       </div>
       <div className="space-y-2">
         <Label htmlFor="password">Password</Label>
-        <Input id="password" name="password" type="password" placeholder="password123" required />
+        <Input id="password" name="password" type="password" placeholder="password" required />
         {state?.errors?.password && (
           <p className="text-sm font-medium text-destructive">{state.errors.password[0]}</p>
         )}

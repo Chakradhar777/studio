@@ -61,12 +61,12 @@ export default async function ProfilePage() {
           <CardContent>
             <div className="grid gap-4 mt-4 md:grid-cols-2">
                 <div className="flex items-center gap-3">
-                    <Mail className="size-5 text-muted-foreground" />
-                    <span>{user.email}</span>
+                    <UserIcon className="size-5 text-muted-foreground" />
+                    <span>ID: {user.numericId}</span>
                 </div>
                 <div className="flex items-center gap-3">
                     <GraduationCap className="size-5 text-muted-foreground" />
-                    <span>Graduated in {user.passingYear}</span>
+                    <span>Graduated in { (user as (Alumni | Student)).passingYear }</span>
                 </div>
               {user.role === 'Alumni' && <AlumniDetails user={user as Alumni} />}
               {user.role === 'Student' && <StudentDetails user={user as Student} />}

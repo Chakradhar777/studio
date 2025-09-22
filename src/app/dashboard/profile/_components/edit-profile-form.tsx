@@ -43,10 +43,6 @@ export function EditProfileForm({ user }: { user: User }) {
   return (
     <>
       <form action={dispatch} className="space-y-4">
-        <div className="space-y-2">
-          <Label htmlFor="email">Email</Label>
-          <Input id="email" name="email" type="email" defaultValue={user.email} />
-        </div>
         {user.role === 'Alumni' && (
           <>
             <div className="space-y-2">

@@ -31,9 +31,10 @@ const createUsers = (): User[] => {
   alumniRaw.forEach((alum, index) => {
     const user: Alumni = {
       id: `alumni-${alum.id}`,
-      username: alum.name.toLowerCase().replace(' ', '.'),
+      username: alum.name,
+      numericId: alum.id.toString(),
       email: `${alum.name.toLowerCase().replace(' ', '.')}@example.com`,
-      password: 'password123',
+      password: `${alum.name[0]}@${alum.id}`,
       role: 'Alumni',
       phone: `+1-555-010${index}`,
       currentCompany: `Tech Corp ${index + 1}`,
@@ -50,7 +51,8 @@ const createUsers = (): User[] => {
   studentsRaw.forEach((stud, index) => {
     const user: Student = {
       id: `student-${stud.id}`,
-      username: stud.name.toLowerCase().split(' ')[0],
+      username: stud.name,
+      numericId: stud.id,
       email: `${stud.name.toLowerCase().split(' ')[0]}@university.edu`,
       password: 'password123',
       role: 'Student',
@@ -66,7 +68,8 @@ const createUsers = (): User[] => {
   adminsRaw.forEach((admin, index) => {
     const user: Administrator = {
       id: `admin-${admin.id}`,
-      username: admin.name.toLowerCase().replace(' ', ''),
+      username: admin.name,
+      numericId: admin.id,
       email: `${admin.name.toLowerCase().replace(' ', '')}@university.edu`,
       password: admin.password,
       role: 'Administrator',

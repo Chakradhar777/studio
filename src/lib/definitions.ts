@@ -8,6 +8,7 @@ export type BaseUser = {
   role: UserRole;
   avatar: string;
   connections: string[];
+  numericId: string;
 };
 
 export type Alumni = BaseUser & {
