@@ -43,7 +43,19 @@ export function LoginForm({ userType }: LoginFormProps) {
   }, [state, toast, router]);
   
   const idLabel = userType === 'Alumni' ? 'Email' : 'Email or ID';
-  const idPlaceholder = userType === 'Alumni' ? 'your.email@example.com' : 'your.email@uni.edu or ID';
+  
+  const getPlaceholder = () => {
+    switch (userType) {
+      case 'Alumni':
+        return 'eg: pooja.sethi@example.com';
+      case 'Student':
+        return 'eg: ruttala@university.edu or 24CE2609';
+      case 'Administrator':
+        return 'eg: srinivasrao@university.edu or 120017';
+      default:
+        return 'your.email@example.com or ID';
+    }
+  }
 
   return (
     <form action={dispatch} className="space-y-4">
@@ -53,7 +65,7 @@ export function LoginForm({ userType }: LoginFormProps) {
           id="emailOrId"
           name="emailOrId"
           type="text"
-          placeholder={idPlaceholder}
+          placeholder={getPlaceholder()}
           required
         />
         {state?.errors?.emailOrId && (
@@ -62,7 +74,7 @@ export function LoginForm({ userType }: LoginFormProps) {
       </div>
       <div className="space-y-2">
         <Label htmlFor="password">Password</Label>
-        <Input id="password" name="password" type="password" required />
+        <Input id="password" name="password" type="password" placeholder="password123" required />
         {state?.errors?.password && (
           <p className="text-sm font-medium text-destructive">{state.errors.password[0]}</p>
         )}
