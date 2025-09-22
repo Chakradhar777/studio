@@ -7,7 +7,7 @@ import { revalidatePath } from 'next/cache';
 
 import { users, announcements, publicChatMessages, privateChatMessages } from './data';
 import { getSession } from './auth';
-import type { UserRole } from './definitions';
+import type { UserRole, Student, Administrator } from './definitions';
 
 const loginSchema = z.object({
   emailOrId: z.string().min(1, { message: 'This field is required.' }),
@@ -42,15 +42,19 @@ export async function login(prevState: LoginState, formData: FormData): Promise<
 
   const user = users.find(u => {
     if (u.role !== userType) return false;
+    
+    const submittedIdentifier = emailOrId.toLowerCase();
 
-    const emailMatch = u.email.toLowerCase() === emailOrId.toLowerCase();
+    if (u.role === 'Alumni') {
+        return u.email.toLowerCase() === submittedIdentifier;
+    }
     
     if (u.role === 'Student' || u.role === 'Administrator') {
-        const idMatch = u.rollNo.toLowerCase() === emailOrId.toLowerCase();
-        return emailMatch || idMatch;
+        const studentOrAdmin = u as Student | Administrator;
+        return studentOrAdmin.email.toLowerCase() === submittedIdentifier || studentOrAdmin.rollNo.toLowerCase() === submittedIdentifier;
     }
 
-    return emailMatch;
+    return false;
   });
 
   if (!user || user.password !== password) {
