@@ -1,3 +1,64 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "user-1",
+      "description": "Profile photo of a user",
+      "imageUrl": "https://picsum.photos/seed/user1/200/200",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user-2",
+      "description": "Profile photo of a user",
+      "imageUrl": "https://picsum.photos/seed/user2/200/200",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user-3",
+      "description": "Profile photo of a user",
+      "imageUrl": "https://picsum.photos/seed/user3/200/200",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user-4",
+      "description": "Profile photo of a user",
+      "imageUrl": "https://picsum.photos/seed/user4/200/200",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user-5",
+      "description": "Profile photo of a user",
+      "imageUrl": "https://picsum.photos/seed/user5/200/200",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user-6",
+      "description": "Profile photo of a user",
+      "imageUrl": "https://picsum.photos/seed/user6/200/200",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user-7",
+      "description": "Profile photo of a user",
+      "imageUrl": "https://picsum.photos/seed/user7/200/200",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user-8",
+      "description": "Profile photo of a user",
+      "imageUrl": "https://picsum.photos/seed/user8/200/200",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user-9",
+      "description": "Profile photo of a user",
+      "imageUrl": "https://picsum.photos/seed/user9/200/200",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user-10",
+      "description": "Profile photo of a user",
+      "imageUrl": "https://picsum.photos/seed/user10/200/200",
+      "imageHint": "person portrait"
+    }
+  ]
 }
