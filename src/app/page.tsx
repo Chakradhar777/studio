@@ -24,8 +24,7 @@ export default function WelcomePage() {
       </div>
 
       <Tabs defaultValue="Alumni" className="w-full max-w-md" onValueChange={(value) => setUserType(value as UserType)}>
-        <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="Alumni">Illuminae</TabsTrigger>
+        <TabsList className="grid w-full grid-cols-2">
           <TabsTrigger value="Administrator">Admin</TabsTrigger>
           <TabsTrigger value="Student">Student</TabsTrigger>
         </TabsList>
