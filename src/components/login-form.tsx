@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { login } from "@/lib/actions";
 import { Button } from "@/components/ui/button";
@@ -10,10 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import type { UserRole } from "@/lib/definitions";
-
-interface LoginFormProps {
-  userType: UserRole;
-}
+import { RadioGroup, RadioGroupItem } from "./ui/radio-group";
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -24,10 +21,11 @@ function SubmitButton() {
   );
 }
 
-export function LoginForm({ userType }: LoginFormProps) {
+export function LoginForm() {
   const router = useRouter();
   const { toast } = useToast();
   const [state, dispatch] = useActionState(login, undefined);
+  const [userType, setUserType] = useState<UserRole>('Alumni');
 
   useEffect(() => {
     if (state?.errors?.server) {
@@ -56,9 +54,41 @@ export function LoginForm({ userType }: LoginFormProps) {
         return 'Enter your ID';
     }
   }
+  
+  const getPasswordPlaceholder = () => {
+    if (userType === 'Alumni') {
+        return 'eg: P@7101';
+    }
+    if (userType === 'Administrator') {
+        return 'eg: S@120017'
+    }
+    return 'password123';
+  }
 
   return (
     <form action={dispatch} className="space-y-4">
+      <div className="space-y-2">
+        <Label>I am a...</Label>
+        <RadioGroup
+            value={userType}
+            onValueChange={(value) => setUserType(value as UserRole)}
+            className="grid grid-cols-3 gap-4"
+        >
+            <div className="flex items-center space-x-2">
+                <RadioGroupItem value="Alumni" id="r-alumni" />
+                <Label htmlFor="r-alumni">Alumni</Label>
+            </div>
+            <div className="flex items-center space-x-2">
+                <RadioGroupItem value="Administrator" id="r-admin" />
+                <Label htmlFor="r-admin">Admin</Label>
+            </div>
+            <div className="flex items-center space-x-2">
+                <RadioGroupItem value="Student" id="r-student" />
+                <Label htmlFor="r-student">Student</Label>
+            </div>
+        </RadioGroup>
+      </div>
+
        <Input type="hidden" name="userType" value={userType} />
       <div className="space-y-2">
         <Label htmlFor="id">{idLabel}</Label>
@@ -75,7 +105,7 @@ export function LoginForm({ userType }: LoginFormProps) {
       </div>
       <div className="space-y-2">
         <Label htmlFor="password">Password</Label>
-        <Input id="password" name="password" type="password" placeholder="password" required />
+        <Input id="password" name="password" type="password" placeholder={getPasswordPlaceholder()} required />
         {state?.errors?.password && (
           <p className="text-sm font-medium text-destructive">{state.errors.password[0]}</p>
         )}

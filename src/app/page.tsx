@@ -1,16 +1,10 @@
 "use client";
 
-import { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { LoginForm } from '@/components/login-form';
 import { Logo } from '@/components/logo';
 
-type UserType = 'Alumni' | 'Administrator' | 'Student';
-
 export default function WelcomePage() {
-  const [userType, setUserType] = useState<UserType>('Alumni');
-
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-secondary p-4">
       <div className="flex flex-col items-center text-center mb-8">
@@ -23,34 +17,12 @@ export default function WelcomePage() {
         </p>
       </div>
 
-      <Tabs defaultValue="Alumni" className="w-full max-w-md" onValueChange={(value) => setUserType(value as UserType)}>
-        <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="Alumni">Alumni</TabsTrigger>
-          <TabsTrigger value="Administrator">Admin</TabsTrigger>
-          <TabsTrigger value="Student">Student</TabsTrigger>
-        </TabsList>
-        <TabsContent value="Alumni">
-          <Card>
-            <CardContent className="p-6">
-              <LoginForm userType="Alumni" />
-            </CardContent>
-          </Card>
-        </TabsContent>
-        <TabsContent value="Administrator">
-          <Card>
-            <CardContent className="p-6">
-              <LoginForm userType="Administrator" />
-            </CardContent>
-          </Card>
-        </TabsContent>
-        <TabsContent value="Student">
-          <Card>
-            <CardContent className="p-6">
-              <LoginForm userType="Student" />
-            </CardContent>
-          </Card>
-        </TabsContent>
-      </Tabs>
+      <Card className="w-full max-w-md">
+        <CardContent className="p-6">
+          <LoginForm />
+        </CardContent>
+      </Card>
+      
       <footer className="mt-8 text-sm text-muted-foreground">
         © 2024 Alluminae Connect. All rights reserved.
       </footer>
