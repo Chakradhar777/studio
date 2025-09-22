@@ -7,10 +7,12 @@ import { revalidatePath } from 'next/cache';
 
 import { users, announcements, publicChatMessages, privateChatMessages } from './data';
 import { getSession } from './auth';
+import type { UserRole } from './definitions';
 
 const loginSchema = z.object({
   emailOrId: z.string().min(1, { message: 'This field is required.' }),
   password: z.string().min(1, { message: 'Password is required.' }),
+  userType: z.enum(['Alumni', 'Administrator', 'Student']),
 });
 
 type LoginState = {
@@ -26,6 +28,7 @@ export async function login(prevState: LoginState, formData: FormData): Promise<
   const validatedFields = loginSchema.safeParse({
     emailOrId: formData.get('emailOrId'),
     password: formData.get('password'),
+    userType: formData.get('userType'),
   });
 
   if (!validatedFields.success) {
@@ -35,12 +38,20 @@ export async function login(prevState: LoginState, formData: FormData): Promise<
     };
   }
 
-  const { emailOrId, password } = validatedFields.data;
+  const { emailOrId, password, userType } = validatedFields.data;
 
-  const user = users.find(u => 
-    u.email.toLowerCase() === emailOrId.toLowerCase() ||
-    (u.role !== 'Alumni' && u.rollNo.toLowerCase() === emailOrId.toLowerCase())
-  );
+  const user = users.find(u => {
+    if (u.role !== userType) return false;
+
+    const emailMatch = u.email.toLowerCase() === emailOrId.toLowerCase();
+    
+    if (u.role === 'Student' || u.role === 'Administrator') {
+        const idMatch = u.rollNo.toLowerCase() === emailOrId.toLowerCase();
+        return emailMatch || idMatch;
+    }
+
+    return emailMatch;
+  });
 
   if (!user || user.password !== password) {
     return {

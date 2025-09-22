@@ -59,6 +59,7 @@ export function LoginForm({ userType }: LoginFormProps) {
 
   return (
     <form action={dispatch} className="space-y-4">
+       <Input type="hidden" name="userType" value={userType} />
       <div className="space-y-2">
         <Label htmlFor="emailOrId">{idLabel}</Label>
         <Input
