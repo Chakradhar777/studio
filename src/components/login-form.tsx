@@ -1,9 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { useFormStatus } from "react-dom";
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import { login } from "@/lib/actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -22,23 +20,19 @@ function SubmitButton() {
 }
 
 export function LoginForm() {
-  const router = useRouter();
   const { toast } = useToast();
   const [state, dispatch] = useActionState(login, undefined);
   const [userType, setUserType] = useState<UserRole>('Alumni');
 
   useEffect(() => {
-    if (state?.errors?.server) {
+    if (state?.message) {
       toast({
         variant: "destructive",
         title: "Login Failed",
-        description: state.errors.server.join(", "),
+        description: state.message,
       });
     }
-    if(state?.message === 'Login successful') {
-        router.push('/dashboard');
-    }
-  }, [state, toast, router]);
+  }, [state, toast]);
   
   const idLabel = 'ID';
   
@@ -47,7 +41,7 @@ export function LoginForm() {
       case 'Alumni':
         return 'eg: 7101';
       case 'Student':
-        return 'eg: 24CE2609';
+        return 'eg: 75893';
       case 'Administrator':
         return 'eg: 120017';
       default:
@@ -56,13 +50,16 @@ export function LoginForm() {
   }
   
   const getPasswordPlaceholder = () => {
-    if (userType === 'Alumni') {
-        return 'eg: P@7101';
+    switch (userType) {
+        case 'Alumni':
+            return 'eg: P@7101';
+        case 'Student':
+            return 'eg: h@75893';
+        case 'Administrator':
+            return 'eg: S@120017';
+        default:
+            return 'Enter your password';
     }
-    if (userType === 'Administrator') {
-        return 'eg: S@120017'
-    }
-    return 'password123';
   }
 
   return (

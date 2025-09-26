@@ -53,8 +53,8 @@ export async function login(prevState: LoginState, formData: FormData): Promise<
   }
 
   cookies().set('session', user.id, { httpOnly: true, path: '/' });
-
-  return { message: 'Login successful' };
+  
+  redirect('/dashboard');
 }
 
 export async function logout() {
